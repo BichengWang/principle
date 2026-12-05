@@ -1,0 +1,7 @@
+anthropic.claude-code
+openai.chatgpt
+github.vscode-github-actions
+davidanson.vscode-markdownlint
+bierner.markdown-mermaid
+redhat.vscode-yaml
+tamasfe.even-better-toml
