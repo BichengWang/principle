@@ -47,6 +47,16 @@ To detach it, use `git config --global --fixed-value --unset-all include.path "$
 
 For GitHub PRs, the local shortcut is `gh co <number>`. If `co` is free, add it with `gh alias set co 'pr checkout'`; verify with `gh alias list`. Prefer `gh auth status --hostname github.com` to prove sign-in; don't read or print the stored token.
 
+### Optional: sign recent commits with `git sign`
+
+The [`git sign` alias from ai-decision-system](https://github.com/BichengWang/ai-decision-system/blob/2665be461958000e42f34aa8c4c0075cb2327b4c/README.md#git) is not part of the shared alias file. Set up [commit signing](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits) with your own key, then add the alias from the repository where you need it:
+
+```sh
+git config --local alias.sign '!f() { git rebase --exec "git commit --amend --no-edit -S" HEAD~"$1"; }; f'
+```
+
+`git sign 3` rewrites the last three commits with signatures. Always pass the count, and use it only on unpublished, linear history with a commit before the range. Review the result with `git log --show-signature -3`.
+
 ## 4. Configure agent hosts, plugins, and skills
 
 A **skill** is a directory with `SKILL.md` and its supporting files. A **plugin** can install skills, hooks, or MCP servers. Choose a source per capability instead of installing the same skill from several sources. Read the source and review any executable scripts, hooks, and permissions before installing.
